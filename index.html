@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JN Outfitters | Premium Gents Wear</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Elegant Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* BRAND COLOR PALETTE & GLOBAL STYLES */
+        :root {
+            --primary: #2E0F12;      /* Deep Burgundy from Logo */
+            --secondary: #5B675A;    /* Muted Sage Green from Logo background */
+            --bg-color: #F4F5F4;     /* Misty Off-White */
+            --text-color: #1F1A1B;   /* Charcoal Black */
+            --white: #FFFFFF;
+            --accent-light: #E9EBE8; /* Ultra light sage/gray */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* HEADER & PREMIUM NAVIGATION */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            display: block;
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, 
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* MOBILE MENU ICON */
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* DYNAMIC PAGE SECTIONS */
+        .page-section {
+            display: none; /* Controlled via JS */
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        .page-section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO BANNER SECTION */
+        .hero {
+            background: linear-gradient(rgba(46, 15, 18, 0.7), rgba(91, 103, 90, 0.55)), url('https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 650px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        /* SECTION HEADER COMPONENT */
+        .section-header {
+            text-align: center;
+            margin: 60px auto 40px;
+            padding: 0 20px;
+            max-width: 800px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--secondary);
+            font-size: 16px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 15px auto 0;
+        }
+
+        /* HOME CONTENT - LATEST ARRIVALS */
+        .home-grid {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* PRODUCT CARDS */
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(46, 15, 18, 0.08);
+            border-color: var(--secondary);
+        }
+
+        .product-img {
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .tag-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 6px 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 2px;
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-category {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: var(--white);
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+
+        /* COLLECTION PAGE FILTERS */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--white);
+            border: 1px solid var(--secondary);
+            color: var(--text-color);
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active-filter {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* ABOUT US PAGE LAYOUT */
+        .about-container {
+            max-width: 1100px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+
+        .about-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .about-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .about-col-img {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-img-frame {
+            border: 10px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            height: 450px;
+        }
+
+        .about-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(46,15,18,0.15);
+            text-align: center;
+        }
+
+        .about-badge .years {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: bold;
+            display: block;
+            line-height: 1;
+        }
+
+        .about-badge .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-col-text {
+            flex: 1.2;
+        }
+
+        .about-subtitle {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        /* BRAND VALUES TILES */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .value-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        /* CONTACT US PAGE LAYOUT */
+        .contact-container {
+            max-width: 1100px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 50px;
+        }
+
+        .contact-info-card {
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(46,15,18,0.15);
+        }
+
+        .contact-info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon-box {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: var(--accent-light);
+        }
+
+        .contact-text p {
+            font-size: 16px;
+            font-weight: 300;
+        }
+
+        .contact-socials {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .contact-social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .contact-social-btn:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* INTERACTIVE CONTACT MAP / ACTION FORM */
+        .contact-map-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-map-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Mock Map Visual */
+        .mock-map {
+            width: 100%;
+            height: 280px;
+            background-color: #e0dedb;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+        }
+
+        .mock-map-bg {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #ece9e6 20%, #d8d3cd 80%);
+            position: absolute;
+            background-image: 
+                radial-gradient(var(--secondary) 1px, transparent 0),
+                radial-gradient(var(--primary) 1px, transparent 0);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.25;
+        }
+
+        .map-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+        }
+
+        .map-marker i {
+            font-size: 38px;
+            color: var(--primary);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .map-label {
+            background-color: var(--white);
+            padding: 6px 12px;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 5px;
+            white-space: nowrap;
+        }
+
+        .hours-badge {
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            font-size: 14px;
+        }
+
+        .hours-badge strong {
+            color: var(--primary);
+        }
+
+        /* PREMIUM FOOTER */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 15px;
+            max-width: 300px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #999;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .about-row {
+                flex-direction: column !important;
+                gap: 40px;
+            }
+            .about-img-frame {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            .nav-links {
+                display: none; /* Mobile Toggle Navigation */
+                flex-direction: column;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                gap: 15px;
+            }
+            .nav-links.show-menu {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 38px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PREMIUM HEADER NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <a onclick="navigateTo('home')" class="logo-container">
+                <div class="logo-circle">JN</div>
+                <div>
+                    <span class="logo-text">JN OUTFITTERS</span>
+                    <span class="logo-sub">Gents Clothing • Est. 2019</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="navigateTo('home')" id="link-home" class="active">Home</a></li>
+                <li><a onclick="navigateTo('collection')" id="link-collection">Collection</a></li>
+                <li><a onclick="navigateTo('about')" id="link-about">About</a></li>
+                <li><a onclick="navigateTo('contact')" id="link-contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================= -->
+    <!-- 1. HOME PAGE SECTION -->
+    <!-- ============================================= -->
+    <section id="section-home" class="page-section active-section">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>JN OUTFITTERS</h1>
+            <p>Premium & Stylish Gents Wear Collection. Discover classic formal shirts, trending polo fits, and raw denims engineered for comfort and class.</p>
+            <a onclick="navigateTo('collection')" class="btn">Explore Collections</a>
+        </div>
+
+        <!-- Latest Arrivals Title -->
+        <div class="section-header">
+            <h2>Latest Arrivals</h2>
+            <p>Handpicked contemporary styles curated for the modern gentleman</p>
+            <div class="divider"></div>
+        </div>
+
+        <!-- Latest Arrivals Showcase -->
+        <div class="home-grid">
+            <!-- Item 1 -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&q=80&w=600');">
+                    <span class="tag-badge">New</span>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-category">Shirts</p>
+                        <h3 class="product-title">Premium Casual Linen Shirt</h3>
+                    </div>
+                    <div>
+                        <p class="product-price">LKR 3,200.00</p>
+                        <a href="https://wa.me/94719162393?text=I%20am%20interested%20in%20buying%20Premium%20Casual%20Linen%20Shirt%20(LKR%203200)" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&q=80&w=600');">
+                    <span class="tag-badge">Popular</span>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-category">T-Shirts & Polos</p>
+                        <h3 class="product-title">Luxury Knit Polo</h3>
+                    </div>
+                    <div>
+                        <p class="product-price">LKR 1,950.00</p>
+                        <a href="https://wa.me/94719162393?text=I%20am%20interested%20in%20buying%20Luxury%20Knit%20Polo%20(LKR%201950)" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&q=80&w=600');">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-category">Trousers & Denims</p>
+                        <h3 class="product-title">Slim Fit Stretch Chino</h3>
+                    </div>
+                    <div>
+                        <p class="product-price">LKR 3,400.00</p>
+                        <a href="https://wa.me/94719162393?text=I%20am%20interested%20in%20buying%20Slim%20Fit%20Stretch%20Chino%20(LKR%203400)" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 2. COLLECTION / CATALOG SECTION -->
+    <!-- ============================================= -->
+    <section id="section-collection" class="page-section">
+        <div class="section-header">
+            <h2>Our Complete Collection</h2>
+            <p>Browse through specialized men's apparel categories. Click to directly order on WhatsApp.</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active-filter" onclick="filterCatalog('all')">All Products</button>
+            <button class="filter-btn" onclick="filterCatalog('shirts')">Shirts</button>
+            <button class="filter-btn" onclick="filterCatalog('tshirts')">T-Shirts & Polos</button>
+            <button class="filter-btn" onclick="filterCatalog('trousers')">Trousers & Jeans</button>
+        </div>
+
+        <div class="home-grid" id="catalog-grid">
+            <!-- Shirts Section -->
+            <div class="product-card item-shirts">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-category">Shirts</p>
+                        <h3 class="product-title">Premium Slim Fit Shirt</h3>
+                    </div>
+                    <div>
+                        <p class="product-price">LKR 2,450.00</p>
+                        <a href="https://wa.me/94719162393?text=I%20am%20interested%20in%20Slim%20Fit%20Shirt" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card item-shirts">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-category">Shirts</p>
+                        <h3 class="product-title">Classic Office Wear Shirt</h3>
+                    </div>
+                    <div>
+                        <p class="product-price">LKR 2,850.00</p>
+                        <a href="https://wa.me/94719162393?text=I%20am%20interested%20in%20Classic%20Office%20Wear%20Shirt" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- T-Shirts Section -->
+            <div class="product-card item-tshirts">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-category">T-Shirts</p>
+                        <h3 class="product-title">Classic Crewneck T-Shirt</h3>
+                    </div>
+                    <div>
+                        <p class="product-price">LKR 1,450.00</p>
+                        <a href="https://wa.me/94719162393?text=I%20am%20interested%20in%20Classic%20Crewneck%20T-Shirt" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trousers Section -->
+            <div class="product-card item-trousers">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-category">Trousers & Denims</p>
+                        <h3 class="product-title">Slim Fit Denim Jeans</h3>
+                    </div>
+                    <div>
+                        <p class="product-price">LKR 3,850.00</p>
+                        <a href="https://wa.me/94719162393?text=I%20am%20interested%20in%20Slim%20Fit%20Denim%20Jeans" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 3. ABOUT US SECTION -->
+    <!-- ============================================= -->
+    <section id="section-about" class="page-section">
+        <div class="section-header">
+            <h2>About Our Brand</h2>
+            <p>Our journey of delivering premium gents fashion solutions since 2019</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="about-container">
+            <div class="about-row">
+                <div class="about-col-img">
+                    <div class="about-img-frame">
+                        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&q=80&w=600" alt="Premium clothing fabric tailoring">
+                    </div>
+                    <div class="about-badge">
+                        <span class="years">7+</span>
+                        <span class="label">Years of Excellence</span>
+                    </div>
+                </div>
+                <div class="about-col-text">
+                    <span class="about-subtitle">Established in 2019</span>
+                    <h3 class="about-title">Bringing Prestige to Modern Gents</h3>
+                    <p class="about-p">At JN Outfitters, we believe that modern clothing should seamlessly connect absolute comfort with a strong visual statement of class. Initiated in Kotapola, Southern Province, we have built a long-standing legacy of supplying high-grade menswear shirts, polos, and trousers to customers nationwide.</p>
+                    <p class="about-p">Inspired by nature’s rich and refined color tones (Deep Burgundy and Sage Green), our products are meticulously tailored using select fabrics. We prioritize high-resolution material quality and authentic minimal designs, catering solely to specialized menswear.</p>
+                </div>
+            </div>
+
+            <!-- Value Pillars -->
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fa-solid fa-gem value-icon"></i>
+                    <h3>Premium Quality</h3>
+                    <p>We strictly curate fabrics that are incredibly durable, color-fast, and breathable, promising unmatched day-long luxury.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-maximize value-icon"></i>
+                    <h3>Perfect Fitting</h3>
+                    <p>Tailored using contemporary anatomical templates. From our slim-fit denims to casual linens, experience the ultimate silhouette.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-comments value-icon"></i>
+                    <h3>Direct Shopping</h3>
+                    <p>Order smoothly with instant, context-personalized WhatsApp checkout linked directly to our dedicated hot-line.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 4. CONTACT US SECTION -->
+    <!-- ============================================= -->
+    <section id="section-contact" class="page-section">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Reach out directly for customized apparel orders or shop visits</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="contact-container">
+            <!-- Contact Card -->
+            <div class="contact-info-card">
+                <h3>Contact Information</h3>
+                <p style="color: #ccc; margin-bottom: 40px; font-size: 15px;">Have questions? Contact our helpdesk or visit our retail store directly.</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon-box">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Shop Location</h4>
+                        <p>Jayananda Stores, Kosmodara, Kotapola, Sri Lanka, 81480</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon-box">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Hotline &amp; WhatsApp</h4>
+                        <p>+94 71 916 2393</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon-box">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Support Email</h4>
+                        <p>jnoutfitterslk@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-socials">
+                    <a href="https://www.facebook.com/profile.php?id=100063582190167" target="_blank" class="contact-social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/94719162393" target="_blank" class="contact-social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Shop Hours & Interactive Location Placeholder -->
+            <div class="contact-map-section">
+                <div>
+                    <h3>Find JN Outfitters</h3>
+                    <p style="color: var(--secondary); font-size: 15px; margin-bottom: 20px;">We are located in Kotapola, featuring ample parking space and a relaxing showroom experience.</p>
+                </div>
+
+                <!-- Simulated Location Map Component -->
+                <div class="mock-map">
+                    <div class="mock-map-bg"></div>
+                    <div class="map-marker">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div class="map-label">JN Outfitters (Est. 2019)</div>
+                    </div>
+                </div>
+
+                <div class="hours-badge">
+                    <i class="fa-solid fa-clock" style="margin-right: 10px; color: var(--primary);"></i>
+                    Opening Hours: <strong>9:00 AM - 8:30 PM</strong> (Open Daily)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 style="font-family: 'Playfair Display', serif; font-size: 24px;">JN Outfitters</h4>
+                <p>Curating prestigious menswear garments tailored with absolute comfort since 2019. Based in Kotapola, Southern Province.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul class="footer-links">
+                    <li><a onclick="navigateTo('home')">Home Overview</a></li>
+                    <li><a onclick="navigateTo('collection')">Our Clothing Catalog</a></li>
+                    <li><a onclick="navigateTo('about')">Brand Legacy</a></li>
+                    <li><a onclick="navigateTo('contact')">Find Our Shop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Shopping Help</h4>
+                <p>Select any item from our online catalog and tap the green WhatsApp checkout button to securely verify sizing and conclude payment direct with our agent.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 JN Outfitters. All Rights Reserved. Established 2019.</p>
+            <p>Hotline: 071 916 2393</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTING -->
+    <script>
+        // Page Router Engine
+        function navigateTo(sectionId) {
+            // Hide all page sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            // Show target section
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.add('active-section');
+            }
+
+            // Update navbar link state
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(l => l.classList.remove('active'));
+            
+            const activeLink = document.getElementById('link-' + sectionId);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            const navLinksContainer = document.getElementById('navLinks');
+            navLinksContainer.classList.remove('show-menu');
+
+            // Smooth scroll to top of window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Filter Functionality for Collection
+        function filterCatalog(category) {
+            // Manage Active Filter Button State
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active-filter'));
+            
+            // Set active button
+            event.target.classList.add('active-filter');
+
+            // Hide/Show appropriate Cards
+            const cards = document.querySelectorAll('#catalog-grid .product-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else {
+                    if (card.classList.contains('item-' + category)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Mobile Menu Toggling
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('show-menu');
+        }
+    </script>
+</body>
+</html>
